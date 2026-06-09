@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Success Oloyede — Scripts & Social Copy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --border: #242424;
+    --ink: #f0f0f0;
+    --muted: #666;
+    --mid: #999;
+    --accent: #ff4d6d;
+    --accent2: #7c3aed;
+    --accent3: #06b6d4;
+    --green: #22c55e;
+    --yellow: #eab308;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 64px 48px 52px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,77,109,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    font-size: 15px;
+    color: var(--mid);
+    max-width: 520px;
+    margin-bottom: 32px;
+    line-height: 1.65;
+  }
+  .header-pills {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 100px;
+  }
+  .pill.on { border-color: var(--accent2); color: #a78bfa; background: rgba(124,58,237,0.08); }
+  .header-contact {
+    display: flex; gap: 24px; flex-wrap: wrap;
+  }
+  .header-contact a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .header-contact a:hover { color: var(--accent); }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex; gap: 0;
+    overflow-x: auto; scrollbar-width: none;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: block; padding: 14px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    background: var(--border); padding: 4px 10px;
+    color: var(--muted);
+  }
+  .section-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  .section-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-style: italic;
+    border-left: 2px solid var(--accent2);
+    padding-left: 14px;
+  }
+
+  /* ── TIKTOK SCRIPT CARD ── */
+  .script-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .script-header {
+    background: var(--surface);
+    padding: 14px 20px;
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .script-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 1px;
+    color: var(--ink); font-weight: 500;
+  }
+  .script-meta {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .badge.tiktok { background: rgba(255,77,109,0.12); color: var(--accent); border: 1px solid rgba(255,77,109,0.2); }
+  .badge.threads { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .badge.x { background: rgba(255,255,255,0.06); color: var(--mid); border: 1px solid var(--border); }
+  .badge.dur { background: rgba(6,182,212,0.1); color: var(--accent3); border: 1px solid rgba(6,182,212,0.2); }
+
+  .script-body { padding: 24px 24px; }
+
+  /* scene blocks */
+  .scene {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .scene:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .scene-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 6px; display: block;
+  }
+  .scene-visual {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .scene-vo {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.75;
+    font-weight: 400;
+  }
+  .scene-vo strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .scene-text {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    background: var(--accent);
+    color: white;
+    padding: 3px 10px;
+    margin-top: 6px;
+    border-radius: 2px;
+    letter-spacing: 0.3px;
+  }
+  .scene-text.alt { background: var(--accent2); }
+  .scene-text.neutral { background: var(--border); color: var(--mid); }
+
+  .hook-line {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+  .hook-line span { color: var(--accent); }
+
+  /* ── SOCIAL POST CARD ── */
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 24px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .post-platform {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .post-platform span { color: var(--muted); }
+  .post-text {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.8;
+    white-space: pre-line;
+    font-weight: 300;
+  }
+  .post-text strong { font-weight: 500; color: var(--ink); }
+  .post-note {
+    margin-top: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── X THREAD ── */
+  .thread-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .thread-header {
+    background: var(--surface);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--mid);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tweet {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 14px;
+  }
+  .tweet:last-child { border-bottom: none; }
+  .tweet-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    flex-shrink: 0; padding-top: 2px;
+    width: 20px;
+  }
+  .tweet-text {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.75;
+    white-space: pre-line;
+  }
+  .tweet-text strong { font-weight: 500; }
+
+  /* ── PIECE FOOTER ── */
+  .piece-footer {
+    margin-top: 40px; padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .piece-byline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--muted);
+  }
+  .piece-byline strong { color: var(--mid); }
+  .piece-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase;
+    border: 1px solid var(--border); padding: 4px 10px; color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 72px 48px; text-align: center;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4.5vw, 48px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -1px; margin-bottom: 14px;
+  }
+  .cta h2 span { color: var(--accent); }
+  .cta p { font-size: 14px; color: var(--muted); margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cta-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 13px 26px; text-decoration: none; transition: all 0.15s;
+    border-radius: 2px;
+  }
+  .cta-btn.primary { background: var(--accent); color: white; }
+  .cta-btn.secondary { border: 1px solid var(--border); color: var(--muted); }
+  .cta-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+
+  @media (max-width: 600px) {
+    .header, .section, .nav, .cta { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-tag">Short-Form Scripts & Social Copy Portfolio</div>
+  <h1>I write for the<br><span>scroll.</span></h1>
+  <p class="header-sub">TikTok scripts, Threads posts, and X threads — by Success Oluwasegunfunmi Oloyede. Everything here is written for one goal: make people stop, feel something, and stay.</p>
+  <div class="header-pills">
+    <span class="pill on">TikTok Scripts</span>
+    <span class="pill on">Threads Copy</span>
+    <span class="pill on">X Threads</span>
+    <span class="pill">Narrative-First</span>
+    <span class="pill">Gen Z Voice</span>
+    <span class="pill">Hook Architecture</span>
+  </div>
+  <div class="header-contact">
+    <a href="mailto:oloyedesuccess64@gmail.com">oloyedesuccess64@gmail.com</a>
+    <a href="https://linkedin.com/in/success-oloyede-249109303" target="_blank">LinkedIn</a>
+    <a href="tel:+2349030184102">+234 903 018 4102</a>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#tt1">TikTok 01</a>
+  <a href="#tt2">TikTok 02</a>
+  <a href="#tt3">TikTok 03</a>
+  <a href="#th1">Threads</a>
+  <a href="#x1">X Thread</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     TIKTOK SCRIPT 01 — "The Notification"
+═══════════════════════════════════════ -->
+<section class="section" id="tt1">
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-type">TikTok Script · Narrative</span>
+  </div>
+
+  <h2>"The Notification"</h2>
+  <p class="section-desc">Written for YOPE. Concept: the emotional contrast between a social media notification and a YOPE photo from a real friend. Narrative-first — product never named until the end. ~45 seconds.</p>
+
+  <div class="script-card" id="tt1">
+    <div class="script-header">
+      <span class="script-title">Script_YOPE_01_TheNotification.txt</span>
+      <div class="script-meta">
+        <span class="badge tiktok">TikTok</span>
+        <span class="badge dur">~45s</span>
+      </div>
+    </div>
+    <div class="script-body">
+
+      <div class="scene">
+        <span class="scene-tag">HOOK — 0:00–0:03</span>
+        <div class="scene-visual">[Close-up: phone lock screen lighting up. Notification sound. Hand reaches to check it.]</div>
+        <div class="hook-line">your phone just lit up.<br><span>you already know</span> it's nothing.</div>
+        <span class="scene-text">you already know it's nothing.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">TENSION BUILD — 0:03–0:18</span>
+        <div class="scene-visual">[Montage: notification from a brand. Notification from a stranger. Someone liked a post from 3 weeks ago. A news alert. Another brand. App opens to a feed of people you barely know.]</div>
+        <div class="scene-vo">it's a like from someone you haven't spoken to in two years.<br>
+it's a sale from a brand that somehow got your number.<br>
+it's seventeen things demanding your attention —<br>
+<strong>none of them are about you.</strong></div>
+        <span class="scene-text alt">none of them are about you.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">PIVOT — 0:18–0:28</span>
+        <div class="scene-visual">[Cut to: different phone. Lock screen. A photo appears — blurry, candid, clearly taken by a real person. Someone laughing. A meal. A dog. A sunset through a car window.]</div>
+        <div class="scene-vo">and then there's this.<br><br>
+a photo from your actual best friend.<br>
+on your lock screen.<br>
+just because they were thinking of you.</div>
+        <span class="scene-text neutral">just because they were thinking of you.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">PAYOFF — 0:28–0:40</span>
+        <div class="scene-visual">[Slow zoom on lock screen photo. Person smiles looking at it. Cut to black.]</div>
+        <div class="scene-vo">no algorithm picked it.<br>
+no one's performing.<br>
+it's just real. <strong>it's just them.</strong><br><br>
+that's what your phone was supposed to feel like.</div>
+        <span class="scene-text">that's what your phone was supposed to feel like.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">LOGO / CTA — 0:40–0:45</span>
+        <div class="scene-visual">[YOPE logo on black. Lock screen photo fades in behind it.]</div>
+        <div class="scene-vo">YOPE. real photos. real friends. right on your lock screen.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · YOPE Script Sample</span>
+    <span class="piece-tag">Narrative · Lock Screen · Emotional Hook</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     TIKTOK SCRIPT 02 — "The Group Chat"
+═══════════════════════════════════════ -->
+<section class="section" id="tt2">
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <span class="section-type">TikTok Script · Relatable / Comedy</span>
+  </div>
+
+  <h2>"The Group Chat"</h2>
+  <p class="section-desc">Written for YOPE. Concept: the gap between your 200-person group chat and the three people you actually care about. Comedic tone, relatable tension, product as the resolution. ~38 seconds.</p>
+
+  <div class="script-card">
+    <div class="script-header">
+      <span class="script-title">Script_YOPE_02_TheGroupChat.txt</span>
+      <div class="script-meta">
+        <span class="badge tiktok">TikTok</span>
+        <span class="badge dur">~38s</span>
+      </div>
+    </div>
+    <div class="script-body">
+
+      <div class="scene">
+        <span class="scene-tag">HOOK — 0:00–0:04</span>
+        <div class="scene-visual">[Creator staring at phone. Completely deadpan. Group chat notification sound playing on loop in background.]</div>
+        <div class="hook-line">I have <span>247 unread messages</span><br>from people I'd cross the street to avoid.</div>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">BUILD — 0:04–0:20</span>
+        <div class="scene-visual">[Quick cuts: scrolling through a group chat. Meme. Another meme. Someone's unsolicited opinion. "Happy birthday!" to someone they barely know. A voice note nobody asked for. "guys what are we doing for nye" sent in February.]</div>
+        <div class="scene-vo">the class group chat has 89 people in it.<br>
+I talk to <strong>three of them.</strong><br><br>
+and somehow my entire notification bar<br>
+is dedicated to the other 86.</div>
+        <span class="scene-text">my entire notification bar.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">TURN — 0:20–0:30</span>
+        <div class="scene-visual">[Creator's expression softens. Phone buzzes differently. Lock screen lights up — a photo from a friend. Candid. Dumb. Perfect.]</div>
+        <div class="scene-vo">and then my actual friend sends me a photo<br>
+of the coffee she made this morning<br>
+with a little face drawn in the foam<br><br>
+and suddenly <strong>I feel fine.</strong></div>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">PAYOFF + CTA — 0:30–0:38</span>
+        <div class="scene-visual">[Creator holds up phone showing lock screen with the friend's photo. Smiles.]</div>
+        <div class="scene-vo">YOPE puts the people who actually matter<br>right on your lock screen.<br><br>
+every day. no algorithm. no strangers.<br>
+just your people.</div>
+        <span class="scene-text">just your people.</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · YOPE Script Sample</span>
+    <span class="piece-tag">Comedy · Relatable · Group Chat</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     TIKTOK SCRIPT 03 — "Main Character"
+═══════════════════════════════════════ -->
+<section class="section" id="tt3">
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <span class="section-type">TikTok Script · Anti-Social Media / POV</span>
+  </div>
+
+  <h2>"Main Character"</h2>
+  <p class="section-desc">Written for YOPE. Concept: the exhaustion of performing on social media vs. the relief of being real with your actual friends. POV-style. Quiet and honest. ~50 seconds.</p>
+
+  <div class="script-card">
+    <div class="script-header">
+      <span class="script-title">Script_YOPE_03_MainCharacter.txt</span>
+      <div class="script-meta">
+        <span class="badge tiktok">TikTok</span>
+        <span class="badge dur">~50s</span>
+      </div>
+    </div>
+    <div class="script-body">
+
+      <div class="scene">
+        <span class="scene-tag">HOOK — 0:00–0:05</span>
+        <div class="scene-visual">[Extreme close-up: someone's face, tired, phone glow reflecting. Quiet. Almost no sound.]</div>
+        <div class="hook-line">I took 34 photos today.<br><span>I posted one.</span><br>and I still don't know if it was good enough.</div>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">CONFESSION — 0:05–0:25</span>
+        <div class="scene-visual">[Slow montage: someone rearranging a table for a photo. Checking likes immediately after posting. Deleting a post. Posting again. Staring at the number. Putting the phone down. Picking it back up.]</div>
+        <div class="scene-vo">I don't know when I started dressing for photos<br>instead of for myself.<br><br>
+when I started going places so I'd have something to post.<br>
+when "how was your day" became<br>
+<strong>"did you get any good content?"</strong><br><br>
+I'm so tired of performing for people<br>
+I don't even really know.</div>
+        <span class="scene-text alt">I'm so tired of performing.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">SHIFT — 0:25–0:38</span>
+        <div class="scene-visual">[Cut to: a completely different energy. Someone sending a photo mid-laugh — unposed, eyes half-closed, ridiculous. It lands on a friend's lock screen. Friend bursts out laughing.]</div>
+        <div class="scene-vo">but then I send my best friend<br>a photo of my dinner that looks terrible<br>and she sends back one of her cat doing something stupid<br><br>
+and I remember — <strong>this is what photos are for.</strong></div>
+        <span class="scene-text">this is what photos are for.</span>
+      </div>
+
+      <div class="scene">
+        <span class="scene-tag">PAYOFF — 0:38–0:50</span>
+        <div class="scene-visual">[Lock screen. YOPE photo. Real. Unfiltered. YOPE logo fade in.]</div>
+        <div class="scene-vo">not for strangers.<br>
+not for likes.<br>
+for the people who already love you<br>even when the lighting's bad.<br><br>
+YOPE. be real. stay close.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · YOPE Script Sample</span>
+    <span class="piece-tag">Anti-Performance · POV · Emotional</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     THREADS POSTS (5)
+═══════════════════════════════════════ -->
+<section class="section" id="th1">
+  <div class="section-label">
+    <span class="section-num">04</span>
+    <span class="section-type">Threads Posts · 5 Sample Posts</span>
+  </div>
+
+  <h2>Threads Copy — YOPE Voice</h2>
+  <p class="section-desc">Five Threads posts in YOPE's brand voice. Threads is intimate, slightly wry, human — not a broadcast. These are written to feel like they came from a person, not a brand account.</p>
+
+  <div class="post-card">
+    <div class="post-platform"><span class="badge threads">Threads</span> <span>Post 01 · Observation</span></div>
+    <div class="post-text">the bar for "keeping in touch" has gotten so low that liking someone's story counts as checking in now
+
+your best friend deserves more than a tap
+
+send them something real today. doesn't have to be good. just has to be yours.</div>
+    <div class="post-note">// tone: gentle provocation. no product mention. builds the philosophy.</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-platform"><span class="badge threads">Threads</span> <span>Post 02 · Product Truth</span></div>
+    <div class="post-text">we built YOPE because we kept asking ourselves: why does keeping up with your actual friends require an algorithm?
+
+it shouldn't. so we removed it.
+
+your best friend's face on your lock screen, every day. no feed. no strangers. no performance.
+
+just the people who matter.</div>
+    <div class="post-note">// tone: founder-voice. direct. quiet confidence. answers "what is this app?"</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-platform"><span class="badge threads">Threads</span> <span>Post 03 · Relatable Moment</span></div>
+    <div class="post-text">a blurry photo of your friend's coffee > a perfectly edited grid post from someone you met once at a party
+
+I don't make the rules. actually I kind of do.</div>
+    <div class="post-note">// tone: playful. short. shareable. no product needed — brand philosophy in two lines.</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-platform"><span class="badge threads">Threads</span> <span>Post 04 · Emotional / Longer Form</span></div>
+    <div class="post-text">something no one talks about: you can have 800 followers and feel completely disconnected from everyone
+
+because most social media isn't actually social. it's broadcast.
+
+you perform. they watch. occasionally they tap a heart. that's not connection. that's content.
+
+YOPE is the opposite of that. it's not about reach. it's about the five people who actually know you.</div>
+    <div class="post-note">// tone: thoughtful. challenges the category. positions YOPE without overselling.</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-platform"><span class="badge threads">Threads</span> <span>Post 05 · CTA / Soft Invite</span></div>
+    <div class="post-text">if you've been meaning to send that friend a "thinking of you" text for three weeks and still haven't —
+
+hi. this is the sign.
+
+(also we made an app so you have no excuse anymore)</div>
+    <div class="post-note">// tone: warm, gently funny. lowest-friction CTA possible. feels like a friend, not an ad.</div>
+  </div>
+
+  <div class="piece-footer">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · Threads Copy Sample</span>
+    <span class="piece-tag">Threads · Brand Voice · Gen Z</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     X THREAD
+═══════════════════════════════════════ -->
+<section class="section" id="x1">
+  <div class="section-label">
+    <span class="section-num">05</span>
+    <span class="section-type">X (Twitter) Thread · Brand Storytelling</span>
+  </div>
+
+  <h2>X Thread — "Why We're Building Against the Algorithm"</h2>
+  <p class="section-desc">A 7-tweet X thread in YOPE's voice. X is sharper and more argumentative than Threads — each tweet needs to pull you to the next one. Written as a founder-voice thread about building differently.</p>
+
+  <div class="thread-card">
+    <div class="thread-header">
+      <span class="badge x">X / Twitter</span>
+      <span>7-tweet thread · YOPE brand voice</span>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">1/</span>
+      <div class="tweet-text">social media sold us a lie.
+
+it told us that more reach = more connection.
+
+it doesn't. it means more performance, more anxiety, and a feed full of people you'd never actually call.
+
+we're building something different. a thread 🧵</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">2/</span>
+      <div class="tweet-text">the average person has 400+ followers.
+
+and exactly 4-5 people they'd text at 2am if something went wrong.
+
+social media optimised for the 400. we optimised for the 5.</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">3/</span>
+      <div class="tweet-text">the algorithm's job is to keep you scrolling.
+
+your friends' job is to keep you sane.
+
+these are not compatible goals. and for a long time, we've been giving our attention to the wrong one.</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">4/</span>
+      <div class="tweet-text">so we built YOPE.
+
+no public feed. no follower count. no algorithm deciding who you see.
+
+just your close friends. sending you real photos. every day. right on your lock screen.
+
+the first thing you see in the morning is them — not content.</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">5/</span>
+      <div class="tweet-text">the photos aren't perfect. that's the point.
+
+a blurry photo of someone's lunch means they thought of you at 12:47pm on a Tuesday for no reason.
+
+no like button required. no caption needed. just: I exist, you exist, we're still close.</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">6/</span>
+      <div class="tweet-text">we're backed by advisors from Facebook, Snap, and BeReal.
+
+people who've seen what "optimise for engagement" does to actual human relationships.
+
+they're helping us build the thing they wish they'd built first.</div>
+    </div>
+
+    <div class="tweet">
+      <span class="tweet-num">7/</span>
+      <div class="tweet-text">if you're tired of performing for strangers and losing track of the people who actually matter —
+
+yope.app
+
+your people are waiting.</div>
+    </div>
+
+  </div>
+
+  <div class="piece-footer" style="margin-top:24px;">
+    <span class="piece-byline">By <strong>Success Oluwasegunfunmi Oloyede</strong> · X Thread Sample</span>
+    <span class="piece-tag">X · Thread · Founder Voice</span>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+  <h2>I write for the <span>scroll.</span><br>Let's build the wave.</h2>
+  <p>Scripts, threads, hooks, storyboards — ready to ship fast and stay on voice.</p>
+  <div class="cta-row">
+    <a class="cta-btn primary" href="mailto:oloyedesuccess64@gmail.com">Let's talk</a>
+    <a class="cta-btn secondary" href="https://linkedin.com/in/success-oloyede-249109303" target="_blank">LinkedIn</a>
+    <a class="cta-btn secondary" href="https://medium.com/@oloyedesuccess64" target="_blank">Long-form samples</a>
+  </div>
+</section>
+
+</body>
+</html>
